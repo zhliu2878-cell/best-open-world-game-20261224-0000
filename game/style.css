@@ -1,0 +1,79 @@
+/* Lantern Vale page chrome: the canvas is the game, these panels frame it. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: #10182b;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #f6ecd7;
+}
+#stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .65);
+  overflow: hidden;
+  background: #79a86b;
+}
+#game { display: block; width: 100%; height: 100%; cursor: crosshair; }
+.hidden { display: none !important; }
+
+.panel-screen {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, rgba(16, 24, 43, .18), rgba(16, 24, 43, .55));
+  z-index: 5;
+}
+.title-card {
+  max-width: 640px; margin: 24px; padding: 30px 40px 26px;
+  text-align: center;
+  background: rgba(24, 32, 54, .88);
+  border: 2px solid #d9a441;
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .55), inset 0 0 0 5px rgba(217, 164, 65, .14);
+}
+.title-card.narrow { max-width: 560px; }
+.eyebrow {
+  margin: 0 0 6px; letter-spacing: .22em; text-transform: uppercase;
+  font-size: 12px; color: #e8c87a;
+}
+h1 {
+  margin: 0; font-size: 64px; line-height: 1.02; font-weight: 700;
+  color: #ffe9b0; text-shadow: 0 3px 0 #7a4d16, 0 8px 26px rgba(0,0,0,.6);
+}
+h2 { margin: 0 0 10px; font-size: 36px; color: #ffe9b0; }
+.subtitle { font-size: 17px; line-height: 1.5; color: #f0e2c4; }
+.title-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 18px 0 8px; }
+button {
+  font-family: inherit; font-size: 16px; font-weight: 700;
+  padding: 11px 20px; border-radius: 999px; cursor: pointer;
+  color: #2b1d08; background: linear-gradient(180deg, #ffd977, #e0a63e);
+  border: 2px solid #8a5c17; box-shadow: 0 4px 0 #8a5c17;
+}
+button:hover { filter: brightness(1.07); }
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 #8a5c17; }
+button:disabled { opacity: .45; cursor: default; filter: grayscale(.5); }
+.title-keys { font-size: 13px; color: #cdbd97; margin: 10px 0 0; }
+.help-list { text-align: left; font-size: 15.5px; line-height: 1.55; padding-left: 20px; }
+.help-list b { color: #ffd977; }
+
+#dialogue {
+  position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+  width: min(680px, 86%); padding: 14px 22px 10px; z-index: 6;
+  background: rgba(24, 32, 54, .93);
+  border: 2px solid #d9a441; border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.5);
+}
+#dialogue-name { margin: 0; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #e8c87a; }
+#dialogue-text { margin: 5px 0 2px; font-size: 19px; line-height: 1.45; }
+.dialogue-hint { margin: 4px 0 2px; font-size: 12px; color: #b7a67f; text-align: right; }
+
+#toast {
+  position: absolute; left: 50%; top: 84px; transform: translateX(-50%);
+  padding: 10px 22px; z-index: 6; white-space: nowrap;
+  font-size: 18px; font-weight: 700; color: #ffe9b0;
+  background: rgba(24, 32, 54, .9); border: 2px solid #d9a441; border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+}
